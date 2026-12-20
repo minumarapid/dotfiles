@@ -1,0 +1,114 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# add_newline = true
+continuation_prompt = "[▸▹ ](dimmed white)"
+
+format = """ 
+[╭─](241)\
+[░▒▓](236)\
+$sudo\
+$os\
+$directory\
+[](236)\
+\
+$fill\
+\
+[](236)\
+$git_status\
+$git_metrics\
+$cmd_duration\
+$time\
+[▓▒░](236)
+\
+
+[╰─](241)$character"""
+
+[fill]
+symbol = "·"
+
+[directory]
+truncation_length = 2
+fish_style_pwd_dir_length = 1
+style = "bg:236"
+format = '[[](242 bg:236) [$read_only]($read_only_style)[$path]($style) ](bg:236)'
+read_only = " "
+read_only_style = "161 bg:236"
+
+[time]
+disabled = false
+format = '[ ](242 bg:236)[ $time   ](66 bg:236)'
+
+[cmd_duration]
+min_time = 0
+show_milliseconds = false
+disabled = false
+format = '[ ](242 bg:236)[ $duration 󰚭](66 bg:236)'
+
+[sudo]
+disabled = false
+format = '[ $symbol ](191 bg:236)'
+symbol = '󱐋'
+allow_windows = true
+
+[os]
+disabled = false
+style = "white"
+
+[git_branch]
+symbol = "󰘬"
+style = "bg:236"
+format = '[[](242 bg:236) [$symbol$branch(:$remote_branch)]($style) ](bg:236)'
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style))'
+style = 'bg:236'
+
+[git_metrics]
+format = '([+$added]($added_style)) ([-$deleted]($deleted_style)[ ](bg:236)[](242 bg:236))'
+
+[os.symbols]
+Alpaquita = "[  ](fg:#85d888 bg:236)"  # https://bell-sw.com/assets/images/media-kit/logo-alpaquita-labeled-black.svg
+Alpine = "[  ](fg:#0d597f bg:236)"  # view-source:https://alpinelinux.org/alpinelinux-logo.svg
+AlmaLinux = "[  ](fg:#86da2f bg:236)"  # view-source:https://upload.wikimedia.org/wikipedia/commons/1/13/AlmaLinux_Icon_Logo.svg
+Amazon = "[  ](fg:#ff9900 bg:236)"  # https://www.color-hex.com/color-palette/26593
+Android = "[  ](fg:#3ddc84 bg:236)"  # https://developer.android.com/distribute/marketing-tools/brand-guidelines
+Arch = "[  ](fg:#1793d1 bg:236)"  # view-source:https://archlinux.org/static/logos/archlinux-logo-dark-scalable.518881f04ca9.svg
+Artix = "[  ](fg:#4cb6d8 bg:236)"  # Picked from gradient in https://upload.wikimedia.org/wikipedia/commons/7/70/Artix_logo.svg
+CachyOS = "[  ](fg:#00aa88 bg:236)"  # view-source:https://upload.wikimedia.org/wikipedia/commons/b/b8/CachyOS_Logo.svg
+CentOS = "[  ](fg:#a14f8c bg:236)"  # https://wiki.centos.org/ArtWork(2f)Brand(2f)Logo.html
+Debian = "[  ](fg:#a80030 bg:236)"  # view-source:https://www.debian.org/logos/openlogo-nd.svg
+DragonFly = "[  ](fg:#cfff22 bg:236)"  # Picked from circle in https://www.dragonflybsd.org/images/small_logo.png
+Emscripten = "[  ](fg:#c1d72f bg:236)"  # https://github.com/emscripten-core/emscripten/blob/b31dd92a4b1b7a0cbdc1b1b3f4fb22e8a0726aea/media/logo.svg?short_path=912b905#L145
+EndeavourOS = "[  ](fg:#7f3fbf bg:236)"  # https://forum.endeavouros.com/t/colour-palette/3480
+Fedora = "[  ](fg:#51a2da bg:236)"  # https://docs.fedoraproject.org/en-US/project/brand/
+FreeBSD = "[  ](fg:#eb0028 bg:236)"  # https://freebsdfoundation.org/get-involved/brand-assets/
+Garuda = "[ 󰛓 ](fg:#2886e8 bg:236)"  # Picked from gradient in https://upload.wikimedia.org/wikipedia/commons/8/88/Garuda-blue-sgs.svg
+Gentoo = "[  ](fg:#73d216 bg:236)"  # https://wiki.gentoo.org/wiki/Project:Artwork/Colors
+HardenedBSD = "[ 󰞌 ](fg:#2fbef2 bg:236)"  # Picked from text in https://hardenedbsd.org/sites/default/files/2014-08-21_logo_small_03_0_0.png
+Illumos = "[ 󰈸 ](fg:#ff430f bg:236)"  # view-source:https://illumos.org/docs/images/logo/PhoenixRGB.svg
+Kali = "[  ](fg:#367bf0 bg:236)"  # Normally white, but this blue is all over https://www.kali.org
+Linux = "[  ](fg:#ffee11 bg:236)"  # Yellow is Linus' favorite color. I picked a value.
+Mabox = "[  ](fg:#32b557 bg:236)"  # Picked from https://maboxlinux.org/wp-content/uploads/2018/12/3D_logo.png
+Macos = "[  ](fg:#ffffff bg:236)"  # Apple is boring
+Manjaro = "[  ](fg:#35bfa4 bg:236)"  # Picked from https://forum.manjaro.org/uploads/default/original/3X/b/5/b56dfb8180e06711af1cbbebcc74c60208b15e7f.png
+Mariner = "[  ](fg:#0078d4 bg:236)"  # https://www.brandcolorcode.com/microsoft-azure
+MidnightBSD = "[  ](fg:#ffffff bg:236)"  # Logo is B&W https://www.midnightbsd.org/
+Mint = "[  ](fg:#87cf3e bg:236)"  # view-source:https://raw.githubusercontent.com/linuxmint/brand-logo/master/leaf-badge.svg
+NetBSD = "[  ](fg:#f26711 bg:236)"  # https://www.netbsd.org/images/README.tnflogo
+NixOS = "[  ](fg:#7ebae4 bg:236)"  # https://github.com/NixOS/nixos-artwork/blob/master/logo/README.md#colours
+Nobara = "[  ](fg:#ffffff bg:236)"  # Logo is B&W https://nobaraproject.org/
+OpenBSD = "[ 󰈺 ](fg:#ecdb78 bg:236)"  # Picked from the fish in https://upload.wikimedia.org/wikipedia/en/thumb/8/83/OpenBSD_Logo_-_Cartoon_Puffy_with_textual_logo_below.svg/1024px-OpenBSD_Logo_-_Cartoon_Puffy_with_textual_logo_below.svg.png
+openSUSE = "[  ](fg:#73ba25 bg:236)"  # https://en.opensuse.org/openSUSE:Artwork_brand
+OracleLinux = "[ 󰌷 ](fg:#c74634 bg:236)"  # https://www.oracle.com/a/ocom/docs/oracle-brand-guidelines.pdf
+Pop = "[  ](fg:#48b9c7 bg:236)"  # view-source:https://upload.wikimedia.org/wikipedia/commons/4/46/Pop%21_OS_Icon.svg
+Raspbian = "[  ](fg:#bc1142 bg:236)"  # view-source:https://upload.wikimedia.org/wikipedia/en/c/cb/Raspberry_Pi_Logo.svg
+Redhat = "[  ](fg:#ee0000 bg:236)"  # https://www.redhat.com/en/about/brand/standards/color
+RedHatEnterprise = "[  ](fg:#ee0000 bg:236)"  # https://www.redhat.com/en/about/brand/standards/color
+RockyLinux = "[  ](fg:foo bg:236)"
+Redox = "[ 󰀘 ](fg:#ffffff bg:236)"  # Logo is B&W https://www.redox-os.org/
+Solus = "[ 󰠳 ](fg:#5294e2 bg:236)"  # Light blue in svg from https://getsol.us/branding/
+SUSE = "[  ](fg:#30ba78 bg:236)"  # https://brand.suse.com/design-language#color
+Ubuntu = "[  ](fg:#77216f bg:236)"  # https://design.ubuntu.com/brand/colour-palette
+Unknown = "[  ](fg:#6a5f7f bg:236)"  # Asked chatgpt: what's a good color to represent "unknown" in a neutral (non-negative) way on a dark background?
+Void = "[  ](fg:#478061 bg:236)"  # view-source:https://upload.wikimedia.org/wikipedia/commons/0/02/Void_Linux_logo.svg
+Windows = "[ 󰍲 ](fg:#0078d4 bg:236)"  # https://colorswall.com/palette/181955

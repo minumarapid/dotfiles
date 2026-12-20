@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "lsp": true,
+  "mcp": {
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "browse",
+          "mcp"
+        ],
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
+    },
+    "solidcraft": {
+      "command": [
+        "C:\\Program Files\\SolidCraft\\solidcraft-cli.exe",
+        "mcp"
+      ],
+      "enabled": true,
+      "type": "local"
+    }
+  },
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" }
+  ],
+  "plugins": [
+    {
+      "package": "opencode-permission-reviewer@^2.5.2",
+      "options": {}
+    }
+  ]
+}

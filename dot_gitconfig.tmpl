@@ -1,0 +1,27 @@
+[user]
+	email = contact@o38.me
+	name = minumarapid
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC2Sbq6B9Q98rpnyAs3kt25rhAdRiXpjoexg8H3wfWHY
+[credential "helperselector"]
+	selected = manager
+[init]
+	defaultBranch = main
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[gpg]
+	format = ssh
+  [commit]
+  	gpgsign = true
+  {{ if eq .chezmoi.os "windows" }}
+  [core]
+    sshCommand = C:/Windows/System32/OpenSSH/ssh.exe
+
+  [gpg "ssh"]
+    program = C:/Windows/System32/OpenSSH/ssh-keygen.exe
+  {{ end }}
+[pull]
+	ff = only
+	rebase = true
